@@ -25,7 +25,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
+    "setup": "node scripts/init-project.js",
     "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage",
     "test:watch": "jest --watch",
     "doctor": "expo-doctor",
     "validate": "npm run format:check && npm run lint && npm run typecheck && npm test"
