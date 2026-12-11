@@ -55,6 +55,11 @@
     "preferencesTitle": "Örnek tercih",
     "preferenceLabel": "Örnek tercihi etkinleştir",
     "preferenceHint": "Bu hassas olmayan değer AsyncStorage ile kaydedilir.",
+    "resetAction": "Yerel tercihleri sıfırla",
+    "resetConfirmed": "Yerel tercihler varsayılanlara sıfırlandı.",
+    "aboutTitle": "Uygulama hakkında",
+    "appNameLabel": "Uygulama",
+    "versionLabel": "Sürüm",
     "hydrating": "Tercihleriniz geri yükleniyor"
   },
   "notFound": {
