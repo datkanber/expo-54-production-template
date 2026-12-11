@@ -1,6 +1,8 @@
 import type { ErrorBoundaryProps } from 'expo-router';
 import { Pressable, StyleSheet, Text, useColorScheme, View } from 'react-native';
 
+import { i18n } from '@/i18n';
+
 const palette = {
   light: {
     background: '#FFFFFF',
@@ -22,9 +24,20 @@ const palette = {
   },
 } as const;
 
+const translateSafely = (key: string, fallback: string): string => {
+  try {
+    return i18n.isInitialized ? i18n.t(key, { defaultValue: fallback }) : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
 export function RootErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const colors = palette[scheme];
+  const title = translateSafely('errors.rootTitle', 'The app encountered a problem');
+  const message = translateSafely('errors.rootMessage', 'Restart this screen and try again.');
+  const retryLabel = translateSafely('errors.retry', 'Restart');
 
   return (
     <View
@@ -38,10 +51,10 @@ export function RootErrorBoundary({ error, retry }: ErrorBoundaryProps) {
           allowFontScaling
           style={[styles.title, { color: colors.error }]}
         >
-          Something went wrong
+          {title}
         </Text>
         <Text allowFontScaling style={[styles.message, { color: colors.text }]}>
-          The app could not display this screen. Please try again.
+          {message}
         </Text>
         {__DEV__ ? (
           <Text allowFontScaling style={[styles.details, { color: colors.muted }]}>
@@ -49,7 +62,7 @@ export function RootErrorBoundary({ error, retry }: ErrorBoundaryProps) {
           </Text>
         ) : null}
         <Pressable
-          accessibilityLabel="Retry loading the app"
+          accessibilityLabel={retryLabel}
           accessibilityRole="button"
           onPress={() => {
             void retry();
@@ -61,7 +74,7 @@ export function RootErrorBoundary({ error, retry }: ErrorBoundaryProps) {
           ]}
         >
           <Text allowFontScaling style={[styles.buttonText, { color: colors.onPrimary }]}>
-            Try again
+            {retryLabel}
           </Text>
         </Pressable>
       </View>
