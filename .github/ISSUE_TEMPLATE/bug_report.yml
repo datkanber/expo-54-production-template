@@ -1,0 +1,59 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in the template
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve this template. Please provide clear reproduction steps so the issue can be verified quickly.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A concise description of the bug and what you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `npm ci`
+        2. Run `...`
+        3. Observe error
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Environment
+      options:
+        - Local CLI / Jest / TypeScript / ESLint
+        - Expo Go (iOS)
+        - Expo Go (Android)
+        - Development / Preview Build (iOS)
+        - Development / Preview Build (Android)
+        - GitHub Actions CI
+    validations:
+      required: true
+
+  - type: input
+    id: node_version
+    attributes:
+      label: Node.js version
+      placeholder: e.g. 24.17.0
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or output
+      description: Please strip any personal tokens or secrets before pasting.
+      render: shell
+    validations:
+      required: false

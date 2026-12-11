@@ -1,0 +1,34 @@
+name: Feature Request
+description: Propose a lean, production-oriented improvement to the template
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This template aims to stay minimal and dependency-light. Please describe the problem your proposal solves for most Expo SDK 54 apps.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem statement
+      description: What pain point or gap does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the API, folder structure, or workflow you have in mind.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Template alignment
+      options:
+        - label: Works with Expo SDK 54 and the New Architecture
+        - label: Requires no new heavy or opinionated dependencies (or justifies them clearly)
+        - label: Supports both English and Turkish copy where user-visible
