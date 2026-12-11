@@ -55,6 +55,11 @@
     "preferencesTitle": "Example preference",
     "preferenceLabel": "Enable example preference",
     "preferenceHint": "This non-sensitive value is saved with AsyncStorage.",
+    "resetAction": "Reset local preferences",
+    "resetConfirmed": "Local preferences were reset to defaults.",
+    "aboutTitle": "About this build",
+    "appNameLabel": "Application",
+    "versionLabel": "Version",
     "hydrating": "Restoring your preferences"
   },
   "notFound": {

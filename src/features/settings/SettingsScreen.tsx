@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { LoadingView } from '@/components/common/LoadingView';
 import { Screen } from '@/components/common/Screen';
+import { AppButton } from '@/components/ui/AppButton';
 import { AppText } from '@/components/ui/AppText';
 import { Card } from '@/components/ui/Card';
+import { appConfig } from '@/config/app';
 import { useAppTheme } from '@/providers/ThemeProvider';
 import {
   usePreferencesStore,
@@ -24,6 +27,8 @@ export function SettingsScreen() {
   const setThemePreference = usePreferencesStore((state) => state.setThemePreference);
   const setLanguage = usePreferencesStore((state) => state.setLanguage);
   const setExamplePreference = usePreferencesStore((state) => state.setExamplePreference);
+  const resetPreferences = usePreferencesStore((state) => state.reset);
+  const [didReset, setDidReset] = useState(false);
 
   const themeOptions: readonly SettingsOption<ThemePreference>[] = [
     {
@@ -148,6 +153,42 @@ export function SettingsScreen() {
             value={examplePreference}
           />
         </Pressable>
+        <AppButton
+          fullWidth
+          onPress={() => {
+            void resetPreferences().then(() => {
+              setDidReset(true);
+            });
+          }}
+          testID="reset-preferences-button"
+          title={t('settings.resetAction', { defaultValue: 'Reset local preferences' })}
+          variant="secondary"
+        />
+        {didReset ? (
+          <AppText accessibilityLiveRegion="polite" color="primary" variant="caption">
+            {t('settings.resetConfirmed', {
+              defaultValue: 'Local preferences were reset to defaults.',
+            })}
+          </AppText>
+        ) : null}
+      </Card>
+
+      <Card testID="settings-about-card">
+        <AppText accessibilityRole="header" variant="heading">
+          {t('settings.aboutTitle', { defaultValue: 'About this build' })}
+        </AppText>
+        <View style={styles.metaRow}>
+          <AppText color="muted" variant="caption">
+            {t('settings.appNameLabel', { defaultValue: 'Application' })}
+          </AppText>
+          <AppText variant="label">{appConfig.name}</AppText>
+        </View>
+        <View style={styles.metaRow}>
+          <AppText color="muted" variant="caption">
+            {t('settings.versionLabel', { defaultValue: 'Version' })}
+          </AppText>
+          <AppText variant="label">{appConfig.version}</AppText>
+        </View>
       </Card>
     </Screen>
   );
@@ -169,6 +210,12 @@ const styles = StyleSheet.create({
   preferenceCopy: {
     flex: 1,
     gap: 2,
+  },
+  metaRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 12,
   },
   pressed: {
     opacity: 0.78,
