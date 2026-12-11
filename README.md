@@ -1,8 +1,26 @@
 # Expo 54 Production Template
 
-A reusable, production-oriented React Native foundation built with Expo SDK 54, Expo Router, and strict TypeScript. The included Home and Settings tabs demonstrate the project architecture with local-only data, theme and language preferences, reusable UI, common UI states, and a validated form. No backend, API key, analytics, tracking, or production credentials are required to run the example.
+[![CI](https://github.com/datkanber/expo-54-production-template/actions/workflows/ci.yml/badge.svg)](https://github.com/datkanber/expo-54-production-template/actions/workflows/ci.yml)
+[![Expo SDK 54](https://img.shields.io/badge/Expo_SDK-54-000020?logo=expo&logoColor=white)](https://expo.dev/)
+[![React Native 0.81](<https://img.shields.io/badge/React_Native-0.81_(New_Arch)-61DAFB?logo=react&logoColor=black>)](https://reactnative.dev/)
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
 
-The values `[APP_NAME]`, `app-slug`, `expo-account-name`, `com.company.app`, and `app-scheme` are intentional placeholders. Replace them before publishing; see [Project setup](docs/PROJECT_SETUP.md).
+A lean, production-oriented React Native foundation built with **Expo SDK 54**, **Expo Router**, **New Architecture**, and **strict TypeScript**. The included Home and Settings tabs demonstrate the project architecture with local-only data, light/dark theme and English/Turkish preferences, reusable accessible UI, common UI states, and a validated form. No backend, API key, analytics, tracking, or production credentials are required to run the example.
+
+> **Using this template?** Click **Use this template** on GitHub (or clone it), run `npm install`, and run `npm run setup` to replace `[APP_NAME]`, `app-slug`, `expo-account-name`, `com.company.app`, and `app-scheme` in one validated step. See [Project setup](docs/PROJECT_SETUP.md) and [Setup CLI](docs/SETUP_CLI.md).
+
+## Why this template?
+
+| Concern            | Approach in this template                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| **Stack**          | Expo SDK 54 (Managed Workflow + CNG), New Architecture, Expo Router typed routes, React 19          |
+| **State & Data**   | TanStack Query for async/server-style state, Zustand + AsyncStorage for narrow client preferences   |
+| **Forms & Safety** | React Hook Form + Zod boundary validation, typed `ApiClient` with timeout/abort/HTTPS enforcement   |
+| **Security**       | `SecureStore` adapter for tokens, sanitized dev-only logger, strict `EXPO_PUBLIC_*` separation      |
+| **i18n & A11y**    | English & Turkish (`i18next`) with automated key/placeholder parity checks, scalable accessible UI  |
+| **Release Rigor**  | Honest App Store/Google Play release checklist, privacy data inventory, and Maestro smoke test flow |
+| **Zero Bloat**     | No forced Redux, Axios, Firebase, analytics, or unrequested native permissions                      |
 
 ## Requirements
 
@@ -107,19 +125,21 @@ See [Architecture](docs/ARCHITECTURE.md) for the dependency boundaries and [Proj
 
 ## Commands
 
-| Command                | Purpose                                              |
-| ---------------------- | ---------------------------------------------------- |
-| `npm start`            | Start the Expo development server.                   |
-| `npm run android`      | Start Expo and target Android.                       |
-| `npm run ios`          | Start Expo and target iOS.                           |
-| `npm run lint`         | Run ESLint.                                          |
-| `npm run format`       | Format supported files with Prettier.                |
-| `npm run format:check` | Check formatting without changing files.             |
-| `npm run typecheck`    | Run strict TypeScript checking.                      |
-| `npm test`             | Run the Jest test suite once.                        |
-| `npm run test:watch`   | Run Jest in watch mode.                              |
-| `npm run doctor`       | Run Expo Doctor.                                     |
-| `npm run validate`     | Run formatting, lint, type checking, and unit tests. |
+| Command                 | Purpose                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| `npm start`             | Start the Expo development server.                                                   |
+| `npm run android`       | Start Expo and target Android.                                                       |
+| `npm run ios`           | Start Expo and target iOS.                                                           |
+| `npm run lint`          | Run ESLint.                                                                          |
+| `npm run format`        | Format supported files with Prettier.                                                |
+| `npm run format:check`  | Check formatting without changing files.                                             |
+| `npm run typecheck`     | Run strict TypeScript checking.                                                      |
+| `npm run setup`         | Interactively configure app identity (`app.identity.json`, `package.json`, Maestro). |
+| `npm test`              | Run the Jest test suite once.                                                        |
+| `npm run test:coverage` | Run Jest with code coverage reporting.                                               |
+| `npm run test:watch`    | Run Jest in watch mode.                                                              |
+| `npm run doctor`        | Run Expo Doctor.                                                                     |
+| `npm run validate`      | Run formatting, lint, type checking, and unit tests.                                 |
 
 Before opening a pull request, run:
 
@@ -203,11 +223,15 @@ After this exercise, a new developer has seen routing, feature ownership, server
 
 Expo Router routes live in `src/app` and remain thin: they render screens from `src/features`. Feature-specific UI, hooks, services, and types stay together. Shared components live in `src/components`, cross-feature infrastructure in `src/lib`, application-wide providers in `src/providers`, and design tokens in `src/theme`.
 
-```text
-src/app route
-  -> src/features screen
-     -> feature hook/service
-        -> local mock or src/lib/api
+```mermaid
+flowchart LR
+  Routes["src/app (Thin Expo Router Routes)"] --> Features["src/features (Screens, Hooks, Services)"]
+  Features --> Components["src/components (Shared UI & States)"]
+  Features --> Lib["src/lib (Typed ApiClient & Storage)"]
+  Features --> State["src/state (Zustand Preferences)"]
+  Providers["src/providers (Query, Theme, i18n, SafeArea)"] --> Routes
+  Config["app.identity.json & src/config"] --> Providers
+  Config --> Lib
 ```
 
 - TanStack Query owns asynchronous/server-style state.
@@ -342,6 +366,13 @@ Maintain [the privacy data inventory](docs/PRIVACY_DATA_INVENTORY.md) whenever b
 - [Project setup and remaining placeholders](docs/PROJECT_SETUP.md)
 
 None of the account-, legal-, store-, TestFlight-, or physical-device-dependent release checks are represented as complete by this repository.
+
+## Contributing, security, and changelog
+
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)
 
 ## License
 
